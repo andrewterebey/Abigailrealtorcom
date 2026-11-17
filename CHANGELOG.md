@@ -20,11 +20,13 @@ unless they change behavior on the site.
   "Terms and Conditions" list (Section 11(VII), with Abigail's email and the
   policy link filled in). "Last Updated" moved to November 17, 2026. Nothing
   else in the legal text changed.
-  - Follow-up the same day: the contact/valuation/inquiry form consent
-    text now reads as submit-is-consent ("By submitting this form, you
-    agree…"), names the brokerage, adds "Consent is not a condition of
-    purchase" and spells out STOP / HELP, matching the standard carrier
-    opt-in template. No checkbox was added.
+  - Follow-up the same day: the form consent text is Follow Up Boss's own
+    approved example word for word ("I agree to be contacted by Abigail
+    Anderson, John L. Scott Real Estate via call, email, and text…"), with
+    the linked Privacy Policy. A brief "By submitting this form…" rewrite
+    was reverted because FUB rejects forms where SMS opt-in is required to
+    submit. Section 4 also gained "Data will not be sold to third parties.
+    We do not sell phone numbers." per FUB's privacy-policy article.
 - **Admin dashboard (rough draft)** at `/admin` — a Luxury Presence-style
   control panel so Abigail can eventually manage the site herself: Dashboard
   (live counts), Content → Blog Posts (table + LP-style Edit Post screen) and

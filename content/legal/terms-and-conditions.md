@@ -16,8 +16,8 @@ before go-live.
 
 ADDITION (2026-11-17, Follow Up Boss SMS registration): FUB's business-
 registration reviewer required (a) the exact sentence "Data will not be shared
-with third parties for marketing or promotional purposes" (added as the last
-paragraph of Section 4), (b) a "Terms and Conditions" list of six SMS items
+with third parties for marketing or promotional purposes" plus a do-not-sell
+statement (added as the last paragraph of Section 4), (b) a "Terms and Conditions" list of six SMS items
 (added verbatim as Section 11(VII), with the contact email and privacy-policy
 link filled in), and (c) a privacy-policy link in every form's opt-in text
 (done in the form components, not here). Nothing else was reworded; the
@@ -96,7 +96,7 @@ We do not "sell" any personal information (as defined under applicable laws), bu
 **For compliance, fraud prevention, and safety:** We or our Service Providers may share your personal information for the compliance, fraud prevention, and safety purposes described above.
 **Business transfers:** We (or our Service Providers) may sell, transfer, or otherwise share some or all of our (or our Service Providers') business or assets, including your personal information, in connection with a business transaction (or potential business transaction) such as a corporate divestiture, merger, consolidation, acquisition, reorganization, or sale of assets, or in the event of bankruptcy or dissolution. In such a case, we will make reasonable efforts to require the recipient to honor this Privacy Policy and Terms of Use.
 Other than as set forth herein, data will not be shared with third parties for marketing or promotional purposes. We will never disclose any personal information such as phone numbers and SMS consent with any third parties for marketing purposes.
-Data will not be shared with third parties for marketing or promotional purposes.
+Data will not be shared with third parties for marketing or promotional purposes. Data will not be sold to third parties. We do not sell phone numbers.
 5. **Advertising and Tracking Technologies**
 We may use advertising and tracking technologies to deliver relevant advertising and measure the effectiveness of our marketing efforts.
 ***Third-Party Advertising Platforms***
