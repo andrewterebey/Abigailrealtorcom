@@ -102,7 +102,7 @@ export default async function PropertiesForSalePage() {
           </h2>
           <Link
             href="/home-search/listings"
-            className="inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+            className="inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
           >
             Browse Homes
           </Link>

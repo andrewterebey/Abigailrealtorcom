@@ -36,7 +36,7 @@ export function Testimonials() {
             <button
               type="button"
               onClick={prev}
-              className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-gold"
+              className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-nude"
             >
               Previous
             </button>
@@ -46,7 +46,7 @@ export function Testimonials() {
             <button
               type="button"
               onClick={next}
-              className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-gold"
+              className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-nude"
             >
               Next
             </button>
@@ -56,7 +56,7 @@ export function Testimonials() {
             <p className="font-body text-[15px] leading-[1.8] text-site-text md:text-[16px]">
               {current.quote}
             </p>
-            <footer className="mt-6 font-body text-[14px] font-semibold uppercase tracking-[0.14em] text-site-gold">
+            <footer className="mt-6 font-body text-[14px] font-semibold uppercase tracking-[0.14em] text-site-nude">
               — {current.author}
             </footer>
           </blockquote>
@@ -76,8 +76,8 @@ export function Testimonials() {
                 onClick={() => setIndex(i)}
                 className={`h-2 w-2 rounded-full transition-colors ${
                   i === index
-                    ? 'bg-site-gold'
-                    : 'bg-site-text-muted/40 hover:bg-site-gold/60'
+                    ? 'bg-site-nude'
+                    : 'bg-site-text-muted/40 hover:bg-site-nude/60'
                 }`}
               />
             ))}
@@ -86,7 +86,7 @@ export function Testimonials() {
 
         <Link
           href="/testimonials"
-          className="mt-10 inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+          className="mt-10 inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
         >
           View All
         </Link>

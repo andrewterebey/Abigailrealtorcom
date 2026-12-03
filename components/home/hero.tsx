@@ -76,7 +76,7 @@ export function Hero() {
                   className={`min-w-[80px] px-6 py-2 font-body text-[13px] font-bold uppercase tracking-[0.14em] transition-colors ${
                     mode === m
                       ? 'bg-white text-black'
-                      : 'bg-site-gold/80 text-white hover:bg-site-gold'
+                      : 'bg-site-nude/80 text-white hover:bg-site-nude'
                   }`}
                 >
                   {m}

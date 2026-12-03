@@ -25,7 +25,7 @@ export function GetToKnow() {
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+            <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
               Passion, Precision &amp; Purpose
             </p>
             <h2 className="mt-3 text-[32px] leading-[1.2] md:text-[40px] lg:text-[43px]">
@@ -36,7 +36,7 @@ export function GetToKnow() {
             </p>
             <Link
               href="/about"
-              className="mt-8 inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+              className="mt-8 inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
             >
               Learn More
             </Link>

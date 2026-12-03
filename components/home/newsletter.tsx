@@ -75,7 +75,7 @@ export function Newsletter({
               placeholder="Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="border border-white/70 bg-transparent px-4 py-3 font-body text-[14px] text-white placeholder:text-white/60 focus:border-site-gold focus:outline-none"
+              className="border border-white/70 bg-transparent px-4 py-3 font-body text-[14px] text-white placeholder:text-white/60 focus:border-site-nude focus:outline-none"
             />
             <label className="sr-only" htmlFor="nl-email">
               Email
@@ -87,12 +87,12 @@ export function Newsletter({
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="border border-white/70 bg-transparent px-4 py-3 font-body text-[14px] text-white placeholder:text-white/60 focus:border-site-gold focus:outline-none"
+              className="border border-white/70 bg-transparent px-4 py-3 font-body text-[14px] text-white placeholder:text-white/60 focus:border-site-nude focus:outline-none"
             />
             <button
               type="submit"
               disabled={!consent || status === 'submitting'}
-              className="bg-site-gold px-8 py-3 font-body text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-site-gold-dim disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-site-nude px-8 py-3 font-body text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-site-brown disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === 'submitting' ? 'Sending…' : 'Submit'}
             </button>
@@ -103,7 +103,7 @@ export function Newsletter({
               type="checkbox"
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 size-4 shrink-0 accent-site-gold"
+              className="mt-0.5 size-4 shrink-0 accent-site-nude"
             />
             <span>
               I agree to be contacted by Abigail Anderson via call, email, and
@@ -123,7 +123,7 @@ export function Newsletter({
           </label>
 
           {status === 'ok' && (
-            <p className="mt-4 font-body text-[13px] text-site-gold">
+            <p className="mt-4 font-body text-[13px] text-site-nude">
               Thanks — you&rsquo;re on the list.
             </p>
           )}

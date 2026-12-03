@@ -63,7 +63,7 @@ export function NeighborhoodsCarousel() {
       <Container>
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+            <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
               Areas We Serve
             </p>
             <h2 className="mt-3 text-[32px] leading-[1.2] md:text-[40px] lg:text-[43px]">
@@ -76,7 +76,7 @@ export function NeighborhoodsCarousel() {
               <button
                 type="button"
                 onClick={() => scrollStep(-1)}
-                className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-gold"
+                className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-nude"
               >
                 Previous
               </button>
@@ -86,7 +86,7 @@ export function NeighborhoodsCarousel() {
               <button
                 type="button"
                 onClick={() => scrollStep(1)}
-                className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-gold"
+                className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-nude"
               >
                 Next
               </button>
@@ -118,8 +118,8 @@ export function NeighborhoodsCarousel() {
               <div className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/30" />
             </div>
             <div className="mt-4 flex items-center gap-3">
-              <span aria-hidden className="h-4 w-px bg-site-gold" />
-              <span className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors group-hover:text-site-gold">
+              <span aria-hidden className="h-4 w-px bg-site-nude" />
+              <span className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors group-hover:text-site-nude">
                 {n.name}
               </span>
             </div>

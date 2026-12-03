@@ -105,6 +105,9 @@ function HomeSearchInner() {
     const p = new URLSearchParams(baseQuery)
     p.set('limit', String(PAGE_SIZE))
     p.set('offset', String((page - 1) * PAGE_SIZE))
+    // Lead with homes around the $1M mark instead of the most expensive ones
+    // (Andrew, 2026-12-03). Ordering only — every match is still returned.
+    p.set('sort', 'mid-first')
     if (bounds) {
       p.set(
         'bounds',
@@ -229,7 +232,7 @@ function HomeSearchInner() {
                     <button
                       type="button"
                       onClick={resetMapArea}
-                      className="underline underline-offset-2 hover:text-site-gold"
+                      className="underline underline-offset-2 hover:text-site-nude"
                     >
                       Show all
                     </button>
@@ -370,7 +373,7 @@ function Pagination({
           onClick={() => onChange(page - 1)}
           disabled={page <= 1}
           aria-label="Previous page"
-          className={`${btn} border-black/15 bg-white text-site-text hover:border-site-gold hover:text-site-gold`}
+          className={`${btn} border-black/15 bg-white text-site-text hover:border-site-nude hover:text-site-nude`}
         >
           Prev
         </button>
@@ -392,8 +395,8 @@ function Pagination({
               aria-current={t === page ? 'page' : undefined}
               className={`${btn} ${
                 t === page
-                  ? 'border-site-gold bg-site-gold text-white'
-                  : 'border-black/15 bg-white text-site-text hover:border-site-gold hover:text-site-gold'
+                  ? 'border-site-nude bg-site-nude text-white'
+                  : 'border-black/15 bg-white text-site-text hover:border-site-nude hover:text-site-nude'
               }`}
             >
               {t}
@@ -405,7 +408,7 @@ function Pagination({
           onClick={() => onChange(page + 1)}
           disabled={page >= totalPages}
           aria-label="Next page"
-          className={`${btn} border-black/15 bg-white text-site-text hover:border-site-gold hover:text-site-gold`}
+          className={`${btn} border-black/15 bg-white text-site-text hover:border-site-nude hover:text-site-nude`}
         >
           Next
         </button>

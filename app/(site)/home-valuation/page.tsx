@@ -102,11 +102,11 @@ export default async function HomeValuationPage({
             </h1>
             <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 font-body text-[13px] font-bold uppercase tracking-[0.14em] md:text-[14px]">
               <li>Instant Property Valuation</li>
-              <li aria-hidden className="text-site-gold">
+              <li aria-hidden className="text-site-nude">
                 •
               </li>
               <li>Expert Advice</li>
-              <li aria-hidden className="text-site-gold">
+              <li aria-hidden className="text-site-nude">
                 •
               </li>
               <li>Sell For More</li>
@@ -144,7 +144,7 @@ export default async function HomeValuationPage({
               />
               <button
                 type="submit"
-                className="bg-site-gold px-6 py-4 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-site-gold-dim md:px-8 md:text-[13px]"
+                className="bg-site-nude px-6 py-4 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-site-brown md:px-8 md:text-[13px]"
               >
                 Get a Free Home Valuation
               </button>
@@ -154,7 +154,7 @@ export default async function HomeValuationPage({
       </section>
 
       {/* Valuation request form — the working half of the hero pill. */}
-      <Section id={FORM_ID} className="scroll-mt-24 bg-[#f7f5f0]">
+      <Section id={FORM_ID} className="scroll-mt-24 bg-site-cream">
         <Container>
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <Eyebrow>Free Home Valuation</Eyebrow>
@@ -217,7 +217,7 @@ export default async function HomeValuationPage({
             {FAQS.map((faq) => (
               <article
                 key={faq.q}
-                className="border-l-4 border-site-gold bg-white p-8 text-left shadow-[0_1px_0_rgba(0,0,0,0.04)]"
+                className="border-l-4 border-site-nude bg-white p-8 text-left shadow-[0_1px_0_rgba(0,0,0,0.04)]"
               >
                 <h3 className="text-[18px] leading-[1.3] md:text-[20px]">
                   {faq.q}
@@ -239,7 +239,7 @@ export default async function HomeValuationPage({
           </h2>
           <Link
             href="/home-search/listings"
-            className="inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+            className="inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
           >
             Learn More
           </Link>
@@ -261,7 +261,7 @@ export default async function HomeValuationPage({
 
           <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
             <article>
-              <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+              <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
                 Market Analysis
               </p>
               <h3 className="mt-3 text-[22px] leading-[1.3] md:text-[26px]">
@@ -273,7 +273,7 @@ export default async function HomeValuationPage({
                   href="https://www.investopedia.com/terms/c/comparative-market-analysis.asp"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-site-gold underline-offset-4 hover:underline"
+                  className="text-site-nude underline-offset-4 hover:underline"
                 >
                   Comparative Market Analysis (CMA)
                 </a>{' '}
@@ -291,7 +291,7 @@ export default async function HomeValuationPage({
               </p>
             </article>
             <article>
-              <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+              <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
                 Appraisals
               </p>
               <h3 className="mt-3 text-[22px] leading-[1.3] md:text-[26px]">
@@ -302,7 +302,7 @@ export default async function HomeValuationPage({
                   href="https://www.investopedia.com/articles/pf/12/home-appraisals.asp"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-site-gold underline-offset-4 hover:underline"
+                  className="text-site-nude underline-offset-4 hover:underline"
                 >
                   An appraisal is an unbiased valuation
                 </a>{' '}
@@ -340,7 +340,7 @@ export default async function HomeValuationPage({
           <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
             {IMPORTANCE.map((item) => (
               <article key={item.label}>
-                <p className="inline-block bg-site-gold px-4 py-2 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white">
+                <p className="inline-block bg-site-nude px-4 py-2 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white">
                   {item.label}
                 </p>
                 <p className="mt-4 font-body text-[15px] leading-[1.7] text-site-text">

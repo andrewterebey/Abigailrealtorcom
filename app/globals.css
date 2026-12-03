@@ -17,6 +17,19 @@
  *   gold accent (filled buttons):   rgb(222, 171, 51) = #DEAB33
  *   dark newsletter band bg:        #000
  * Do not invent values — re-measure via Playwright if you need more.
+ *
+ * COLORS ARE A DELIBERATE DEPARTURE FROM THE LIVE SITE (Andrew, 2026-12-03,
+ * "Revised (warmer) palette"). The live gold #DEAB33 and pure black were
+ * replaced by (the page background stays white, at Andrew's request):
+ *   Warm Black #1E1A18  primary text, headings, dark bands (also --color-black)
+ *   Warm Nude  #C4A99A  signature accent: buttons, eyebrows, highlights
+ *   White      #FFFFFF  page background, cards, elevated surfaces
+ *   Cream      #F5EFE6  tinted bands only (bg-site-cream), not the page
+ *   Warm Gray  #7A6F68  secondary text, borders, dividers
+ *   Deep Brown #3D2B23  button hover, grounding accents
+ * Do not "fix" these back to the live values in a parity pass. The
+ * listing-detail photo gallery stays white — NWMLS requires white padding
+ * around feed photos. The admin keeps its own neutral chrome (.admin-root).
  */
 
 @theme inline {
@@ -26,12 +39,14 @@
   --font-sans: var(--font-body);
 
   /* Brand color palette. */
-  --color-site-gold: #DEAB33;
-  --color-site-gold-dim: #B58822;
-  --color-site-black: #000000;
+  --color-site-nude: #C4A99A;
+  --color-site-brown: #3D2B23;
+  --color-site-black: #1E1A18;
   --color-site-white: #FFFFFF;
-  --color-site-text: rgba(0, 0, 0, 0.8);
-  --color-site-text-muted: rgba(0, 0, 0, 0.55);
+  --color-site-cream: #F5EFE6;
+  --color-site-gray: #7A6F68;
+  --color-site-text: #1E1A18;
+  --color-site-text-muted: #7A6F68;
 
   /* Type scale — matches live --global-h{n}-font-size. */
   --text-display-xl: 70px;
@@ -98,26 +113,37 @@
   --radius-4xl: 0px;
 }
 
+/* Tailwind's `black` (bg-black bands, black/NN overlays and hairlines,
+   text-black) is Warm Black on the public site. Kept out of the `inline`
+   block above so utilities reference the variable and .admin-root can put
+   pure black back. */
+@theme {
+  --color-black: #1E1A18;
+}
+.admin-root {
+  --color-black: #000;
+}
+
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  /* Brand gold as the primary action color. #DEAB33 ≈ oklch(0.771 0.131 85.3). */
-  --primary: oklch(0.771 0.131 85.3);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.771 0.131 85.3);
-  --accent-foreground: oklch(1 0 0);
+  /* White page canvas and cards; Warm Nude as the primary action color. */
+  --background: #FFFFFF;
+  --foreground: #1E1A18;
+  --card: #FFFFFF;
+  --card-foreground: #1E1A18;
+  --popover: #FFFFFF;
+  --popover-foreground: #1E1A18;
+  --primary: #C4A99A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EDE5DA;
+  --secondary-foreground: #1E1A18;
+  --muted: #EDE5DA;
+  --muted-foreground: #7A6F68;
+  --accent: #C4A99A;
+  --accent-foreground: #FFFFFF;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.771 0.131 85.3);
+  --border: rgba(122, 111, 104, 0.3);
+  --input: rgba(122, 111, 104, 0.3);
+  --ring: #C4A99A;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -127,12 +153,12 @@
   --radius: 0;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.771 0.131 85.3);
+  --sidebar-primary: #C4A99A;
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.771 0.131 85.3);
+  --sidebar-ring: #C4A99A;
 }
 
 .dark {
@@ -188,7 +214,7 @@
     font-weight: 400;
     text-transform: uppercase;
     /* Inherit so headings on dark sections (hero, newsletter band) follow
-       the parent's text-white. Body sets a default heading color = #000. */
+       the parent's text-white. Body sets the default (Warm Black). */
     color: inherit;
     letter-spacing: 1px;
   }
@@ -246,8 +272,8 @@
   align-items: center;
   justify-content: center;
   background: #ffffff;
-  color: #1a1a1a;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1E1A18;
+  border: 1px solid rgba(30, 26, 24, 0.12);
   border-radius: 14px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   padding: 4px 10px;
@@ -259,8 +285,8 @@
   transition: background-color 150ms ease;
 }
 .listings-map__price-bubble:hover {
-  background: #f59e0b;
-  color: #ffffff;
+  background: #C4A99A;
+  color: #1E1A18;
 }
 
 /* Non-Active listings (Pending / Sold) get a visually distinct marker, per
@@ -268,12 +294,12 @@
    from Active ones by distinct/conspicuous color). Mirrors the dark status
    badge used on listing cards. */
 .listings-map__price-bubble--inactive {
-  background: #1a1a1a;
+  background: #1E1A18;
   color: #ffffff;
-  border-color: rgba(0, 0, 0, 0.25);
+  border-color: rgba(30, 26, 24, 0.25);
 }
 .listings-map__price-bubble--inactive:hover {
-  background: #000000;
+  background: #3D2B23;
   color: #ffffff;
 }
 

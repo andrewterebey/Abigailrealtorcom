@@ -33,7 +33,7 @@ export async function SiteFooter() {
   const currentYear = new Date().getUTCFullYear()
 
   return (
-    <footer className="bg-white text-site-text">
+    <footer className="bg-background text-site-text">
       <Container className="py-16 lg:py-20">
         <h4 className="text-[22px] tracking-[0.06em] md:text-[24px]">
           {CONTACT.name}
@@ -47,7 +47,7 @@ export async function SiteFooter() {
             >
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="font-body text-[14px] font-semibold uppercase tracking-[0.08em] underline underline-offset-[6px] hover:text-site-gold"
+                className="font-body text-[14px] font-semibold uppercase tracking-[0.08em] underline underline-offset-[6px] hover:text-site-nude"
               >
                 {CONTACT.email}
               </a>
@@ -72,7 +72,7 @@ export async function SiteFooter() {
             >
               <a
                 href={`tel:${CONTACT.phone.replace(/[^\d+]/g, '')}`}
-                className="font-body text-[14px] font-semibold uppercase tracking-[0.08em] underline underline-offset-[6px] hover:text-site-gold"
+                className="font-body text-[14px] font-semibold uppercase tracking-[0.08em] underline underline-offset-[6px] hover:text-site-nude"
               >
                 {CONTACT.phone}
               </a>
@@ -93,7 +93,7 @@ export async function SiteFooter() {
             <p>
               <Link
                 href="/dmca-notice"
-                className="font-body text-[14px] font-semibold text-site-text underline underline-offset-[6px] hover:text-site-gold"
+                className="font-body text-[14px] font-semibold text-site-text underline underline-offset-[6px] hover:text-site-nude"
               >
                 DMCA Notice
               </Link>
@@ -120,7 +120,7 @@ export async function SiteFooter() {
             Copyright © {currentYear} |{' '}
             <Link
               href="/privacy-policy"
-              className="underline underline-offset-[6px] hover:text-site-gold"
+              className="underline underline-offset-[6px] hover:text-site-nude"
             >
               Privacy Policy
             </Link>
@@ -133,7 +133,7 @@ export async function SiteFooter() {
                 <a
                   href={href}
                   aria-label={label}
-                  className="flex size-9 items-center justify-center rounded-full bg-site-gold text-white transition-colors hover:bg-site-gold-dim"
+                  className="flex size-9 items-center justify-center rounded-full bg-site-nude text-white transition-colors hover:bg-site-brown"
                 >
                   <Icon className="size-[14px]" />
                 </a>

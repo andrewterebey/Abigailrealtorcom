@@ -203,7 +203,7 @@ export function SiteHeader() {
             onClick={close}
             aria-label="Close menu"
             tabIndex={open ? 0 : -1}
-            className="p-2 text-site-text transition-colors hover:text-site-gold"
+            className="p-2 text-site-text transition-colors hover:text-site-nude"
           >
             <X className="size-6" />
           </button>
@@ -217,7 +217,7 @@ export function SiteHeader() {
                   href={link.href}
                   onClick={close}
                   tabIndex={open ? 0 : -1}
-                  className="block px-6 py-5 text-center font-display text-[22px] uppercase tracking-[0.04em] text-site-text transition-colors hover:text-site-gold"
+                  className="block px-6 py-5 text-center font-display text-[22px] uppercase tracking-[0.04em] text-site-text transition-colors hover:text-site-nude"
                 >
                   {link.label}
                 </Link>
@@ -229,7 +229,7 @@ export function SiteHeader() {
                 onClick={() => setResourcesOpen((v) => !v)}
                 aria-expanded={resourcesOpen}
                 tabIndex={open ? 0 : -1}
-                className="flex w-full items-center justify-center gap-2 px-6 py-5 font-display text-[22px] uppercase tracking-[0.04em] text-site-text transition-colors hover:text-site-gold"
+                className="flex w-full items-center justify-center gap-2 px-6 py-5 font-display text-[22px] uppercase tracking-[0.04em] text-site-text transition-colors hover:text-site-nude"
               >
                 Resources
                 <ChevronDown
@@ -246,7 +246,7 @@ export function SiteHeader() {
                         href={r.href}
                         onClick={close}
                         tabIndex={open ? 0 : -1}
-                        className="block px-6 py-3 text-center font-body text-[13px] font-bold uppercase tracking-[0.18em] text-site-text transition-colors hover:text-site-gold"
+                        className="block px-6 py-3 text-center font-body text-[13px] font-bold uppercase tracking-[0.18em] text-site-text transition-colors hover:text-site-nude"
                       >
                         {r.label}
                       </Link>

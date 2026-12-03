@@ -74,7 +74,7 @@ export function ListingDetail({ listing }: ListingDetailProps) {
             className="object-contain"
             priority
           />
-          <span className="absolute left-6 top-6 bg-site-gold px-4 py-1.5 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-white">
+          <span className="absolute left-6 top-6 bg-site-nude px-4 py-1.5 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-white">
             {listing.statusLabel ?? STATUS_LABELS[status]}
           </span>
         </div>
@@ -113,7 +113,7 @@ export function ListingDetail({ listing }: ListingDetailProps) {
       <Container className="py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">
           <div>
-            <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+            <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
               MLS# {mlsNumber}
             </p>
             <h1 className="mt-2 text-[32px] leading-[1.2] md:text-[40px] lg:text-[43px]">
@@ -193,7 +193,7 @@ export function ListingDetail({ listing }: ListingDetailProps) {
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="border border-black/10 bg-white p-8">
-              <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+              <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
                 Price
               </p>
               <p className="mt-2 text-[32px] leading-none md:text-[40px]">
@@ -247,13 +247,13 @@ export function ListingDetail({ listing }: ListingDetailProps) {
 
               <Link
                 href="/contact"
-                className="mt-8 inline-flex w-full items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+                className="mt-8 inline-flex w-full items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
               >
                 Request a Tour
               </Link>
               <Link
                 href="/properties"
-                className="mt-3 inline-flex w-full items-center justify-center border border-black/15 bg-white px-[46px] py-[18px] font-body text-[13px] font-bold uppercase tracking-[0.14em] text-site-text hover:border-site-gold hover:text-site-gold"
+                className="mt-3 inline-flex w-full items-center justify-center border border-black/15 bg-white px-[46px] py-[18px] font-body text-[13px] font-bold uppercase tracking-[0.14em] text-site-text hover:border-site-nude hover:text-site-nude"
               >
                 Back to Listings
               </Link>
@@ -266,7 +266,7 @@ export function ListingDetail({ listing }: ListingDetailProps) {
                 <br />
                 <a
                   href="tel:+14252362853"
-                  className="font-semibold underline underline-offset-4 hover:text-site-gold"
+                  className="font-semibold underline underline-offset-4 hover:text-site-nude"
                 >
                   (425) 236-2853
                 </a>

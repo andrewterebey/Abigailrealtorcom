@@ -14,7 +14,13 @@ async function getSpotlightListings(): Promise<ListingSummary[]> {
   const hdrs = await headers()
   const host = hdrs.get('host') ?? 'localhost:3000'
   const protocol = host.startsWith('localhost') ? 'http' : 'https'
-  const params = new URLSearchParams({ status: 'for-sale', limit: '6' })
+  // 'mid-first': lead with homes around the $1M mark rather than the most
+  // expensive listings (Andrew, 2026-12-03). An ordering only — see ListingSort.
+  const params = new URLSearchParams({
+    status: 'for-sale',
+    limit: '6',
+    sort: 'mid-first',
+  })
   // NWMLS: a member site may only FEATURE its own brokerage's listings
   // (idx@nwmls.com review, 2026-07-13), so the spotlight is restricted to the
   // licensed firm whenever the licensed feed is active. Placeholder mode has
@@ -39,7 +45,7 @@ export async function SpotlightListings() {
       className="py-16 md:py-20 lg:py-24"
     >
       <Container className="text-center">
-        <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+        <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
           Featured Listings
         </p>
         <h2 className="mt-3 text-[32px] leading-[1.2] md:text-[40px] lg:text-[43px]">

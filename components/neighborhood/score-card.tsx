@@ -22,7 +22,7 @@ export function ScoreCard({ score, label, category, className }: ScoreCardProps)
         className,
       )}
     >
-      <p className="font-display text-[56px] leading-none text-site-gold md:text-[64px]">
+      <p className="font-display text-[56px] leading-none text-site-nude md:text-[64px]">
         {score}
       </p>
       <p className="mt-4 font-display text-[20px] leading-[1.3] text-black md:text-[22px]">

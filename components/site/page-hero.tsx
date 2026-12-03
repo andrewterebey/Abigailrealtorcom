@@ -48,7 +48,7 @@ export function PageHero({
       <div className="relative z-10 flex h-full items-center justify-center">
         <Container className="flex flex-col items-center text-center">
           {eyebrow ? (
-            <p className="mb-3 font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+            <p className="mb-3 font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
               {eyebrow}
             </p>
           ) : null}

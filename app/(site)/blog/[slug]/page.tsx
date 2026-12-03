@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           />
           <div className="absolute inset-0 bg-black/45" aria-hidden />
           <Container className="relative z-10 flex flex-col items-center pt-12 text-center">
-            <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+            <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
               Blog
             </p>
             <h1 className="mt-4 max-w-4xl text-[32px] leading-[1.15] text-white sm:text-[44px] md:text-[52px] lg:text-[60px]">
@@ -106,7 +106,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <p className="mt-12">
                 <Link
                   href="/blog"
-                  className="inline-block font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold transition-colors hover:text-site-gold-dim"
+                  className="inline-block font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude transition-colors hover:text-site-brown"
                 >
                   ← Back to blog
                 </Link>
@@ -163,7 +163,7 @@ function ReadMoreArticles({ currentSlug }: { currentSlug: string }) {
         <div className="mt-12 flex justify-center">
           <Link
             href="/blog"
-            className="inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+            className="inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
           >
             View All
           </Link>
@@ -215,7 +215,7 @@ function SocialShareRow({ title, slug }: { title: string; slug: string }) {
           target="_blank"
           rel="noreferrer"
           aria-label={s.label}
-          className="flex size-9 items-center justify-center rounded-full bg-site-gold text-white transition-colors hover:bg-site-gold-dim"
+          className="flex size-9 items-center justify-center rounded-full bg-site-nude text-white transition-colors hover:bg-site-brown"
         >
           <svg
             viewBox="0 0 24 24"

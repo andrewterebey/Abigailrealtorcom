@@ -18,7 +18,7 @@ export function ContactCta() {
       />
       <div className="absolute inset-0 bg-black/55" aria-hidden />
       <Container className="relative z-10 flex flex-col items-center py-24 text-center md:py-28 lg:py-32">
-        <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+        <p className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
           Let&apos;s Connect
         </p>
         <h2 className="mt-3 text-[32px] leading-[1.3] text-white md:text-[40px] lg:text-[43px]">
@@ -31,7 +31,7 @@ export function ContactCta() {
         </p>
         <Link
           href="/contact"
-          className="mt-10 inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+          className="mt-10 inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
         >
           Contact Abigail
         </Link>

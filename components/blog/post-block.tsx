@@ -9,7 +9,7 @@ export function PostBlock({ block }: { block: Block }) {
   switch (block.kind) {
     case 'h2':
       return (
-        <h2 className="mt-12 text-[26px] uppercase leading-[1.3] tracking-[0.04em] text-site-gold md:text-[30px]">
+        <h2 className="mt-12 text-[26px] uppercase leading-[1.3] tracking-[0.04em] text-site-nude md:text-[30px]">
           {block.text}
         </h2>
       )

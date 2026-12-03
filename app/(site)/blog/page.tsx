@@ -78,7 +78,7 @@ export default function BlogIndexPage() {
                     <h2 className="font-display text-[21px] uppercase leading-[1.3] tracking-[0.04em] text-black md:text-[22px]">
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="transition-colors hover:text-site-gold"
+                        className="transition-colors hover:text-site-nude"
                       >
                         {post.title}
                       </Link>
@@ -89,7 +89,7 @@ export default function BlogIndexPage() {
                     </p>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="mt-6 inline-block font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold transition-colors hover:text-site-gold-dim"
+                      className="mt-6 inline-block font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude transition-colors hover:text-site-brown"
                     >
                       Read More
                     </Link>

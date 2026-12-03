@@ -104,7 +104,7 @@ export function InquiryForm({
   }
 
   const inputClass =
-    'w-full border-b border-black/20 bg-transparent py-3 font-body text-[14px] text-site-text placeholder:text-site-text-muted focus:border-site-gold focus:outline-none'
+    'w-full border-b border-black/20 bg-transparent py-3 font-body text-[14px] text-site-text placeholder:text-site-text-muted focus:border-site-nude focus:outline-none'
 
   const labelClass =
     'font-body text-[11px] font-bold uppercase tracking-[0.14em] text-site-text-muted'
@@ -247,7 +247,7 @@ export function InquiryForm({
         Message and data rates may apply. Message frequency may vary.{' '}
         <Link
           href="/privacy-policy"
-          className="underline underline-offset-2 hover:text-site-gold"
+          className="underline underline-offset-2 hover:text-site-nude"
         >
           Privacy Policy
         </Link>
@@ -258,7 +258,7 @@ export function InquiryForm({
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim disabled:opacity-60"
+          className="inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown disabled:opacity-60"
         >
           {status === 'submitting' ? 'Sending…' : submitLabel}
         </button>

@@ -56,7 +56,7 @@ export function ListingCard({ listing, priority = false, className }: ListingCar
           />
           <span
             className={cn(
-              'absolute left-4 top-4 rounded-full bg-site-gold px-3 py-1 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-sm',
+              'absolute left-4 top-4 rounded-full bg-site-nude px-3 py-1 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-sm',
               status === 'pending' && 'bg-black',
               status === 'sold' && 'bg-black',
             )}

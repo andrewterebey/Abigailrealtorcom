@@ -50,7 +50,7 @@ export function CtaTiles() {
         type="button"
         onClick={prev}
         aria-label="Previous option"
-        className="absolute left-0 top-1/2 z-20 flex size-12 -translate-y-1/2 items-center justify-center bg-site-gold text-white transition-colors hover:bg-site-gold-dim md:hidden"
+        className="absolute left-0 top-1/2 z-20 flex size-12 -translate-y-1/2 items-center justify-center bg-site-nude text-white transition-colors hover:bg-site-brown md:hidden"
       >
         <ChevronLeft className="size-5" />
       </button>
@@ -58,7 +58,7 @@ export function CtaTiles() {
         type="button"
         onClick={next}
         aria-label="Next option"
-        className="absolute right-0 top-1/2 z-20 flex size-12 -translate-y-1/2 items-center justify-center bg-site-gold text-white transition-colors hover:bg-site-gold-dim md:hidden"
+        className="absolute right-0 top-1/2 z-20 flex size-12 -translate-y-1/2 items-center justify-center bg-site-nude text-white transition-colors hover:bg-site-brown md:hidden"
       >
         <ChevronRight className="size-5" />
       </button>
@@ -85,7 +85,7 @@ export function CtaTiles() {
             aria-label={tile.label}
             onClick={() => setIndex(i)}
             className={`h-2 w-2 rounded-full transition-colors ${
-              i === index ? 'bg-site-gold' : 'bg-white/30 hover:bg-site-gold/60'
+              i === index ? 'bg-site-nude' : 'bg-white/30 hover:bg-site-nude/60'
             }`}
           />
         ))}

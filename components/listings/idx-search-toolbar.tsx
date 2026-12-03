@@ -197,14 +197,14 @@ export function IdxSearchToolbar({
           <button
             type="button"
             onClick={clearAll}
-            className="hidden h-10 items-center justify-center rounded-full border border-black/15 px-4 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-site-text hover:border-site-gold hover:text-site-gold lg:inline-flex"
+            className="hidden h-10 items-center justify-center rounded-full border border-black/15 px-4 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-site-text hover:border-site-nude hover:text-site-nude lg:inline-flex"
           >
             Clear
           </button>
           <button
             type="button"
             onClick={onSaveSearch}
-            className="inline-flex h-10 items-center justify-center rounded-full bg-black px-5 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-white hover:bg-site-gold"
+            className="inline-flex h-10 items-center justify-center rounded-full bg-black px-5 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-white hover:bg-site-nude"
           >
             {savedFlash ? 'Link Copied' : 'Save Search'}
           </button>
@@ -222,7 +222,7 @@ export function IdxSearchToolbar({
           <button
             type="button"
             onClick={clearAll}
-            className="font-body text-[11px] font-bold uppercase tracking-[0.14em] text-site-text-muted underline-offset-4 hover:text-site-gold hover:underline"
+            className="font-body text-[11px] font-bold uppercase tracking-[0.14em] text-site-text-muted underline-offset-4 hover:text-site-nude hover:underline"
           >
             Reset filters
           </button>
@@ -264,8 +264,8 @@ function ChipFilter({
       <Popover.Trigger
         className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 font-body text-[12px] font-bold uppercase tracking-[0.12em] transition-colors ${
           active
-            ? 'border-site-gold bg-site-gold/10 text-site-text'
-            : 'border-black/15 bg-white text-site-text hover:border-site-gold hover:text-site-gold'
+            ? 'border-site-nude bg-site-nude/10 text-site-text'
+            : 'border-black/15 bg-white text-site-text hover:border-site-nude hover:text-site-nude'
         }`}
       >
         <span className="truncate">{label}</span>
@@ -301,7 +301,7 @@ function RadioList({
           <li key={id}>
             <label
               htmlFor={id}
-              className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 font-body text-[13px] hover:bg-site-gold/10"
+              className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 font-body text-[13px] hover:bg-site-nude/10"
             >
               <input
                 id={id}
@@ -310,7 +310,7 @@ function RadioList({
                 value={o.value}
                 checked={value === o.value}
                 onChange={() => onChange(o.value)}
-                className="accent-site-gold"
+                className="accent-site-nude"
               />
               {o.label}
             </label>
@@ -344,8 +344,8 @@ function PlusList({
               onClick={() => onChange(opt)}
               className={`inline-flex h-9 min-w-[44px] items-center justify-center rounded-full border px-3 font-body text-[12px] font-bold uppercase tracking-[0.1em] ${
                 isSelected
-                  ? 'border-site-gold bg-site-gold text-white'
-                  : 'border-black/15 bg-white text-site-text hover:border-site-gold'
+                  ? 'border-site-nude bg-site-nude text-white'
+                  : 'border-black/15 bg-white text-site-text hover:border-site-nude'
               }`}
               aria-label={isAny ? `Any ${unit}` : `${opt} or more ${unit}`}
             >
@@ -370,7 +370,7 @@ function PriceRange({
   const [draftMin, setDraftMin] = useState(min)
   const [draftMax, setDraftMax] = useState(max)
   const cls =
-    'h-10 w-full rounded border border-black/15 bg-white px-3 font-body text-[13px] focus:border-site-gold focus:outline-none'
+    'h-10 w-full rounded border border-black/15 bg-white px-3 font-body text-[13px] focus:border-site-nude focus:outline-none'
   return (
     <form
       onSubmit={(e) => {
@@ -412,13 +412,13 @@ function PriceRange({
             setDraftMax('')
             onApply('', '')
           }}
-          className="font-body text-[12px] font-bold uppercase tracking-[0.14em] text-site-text-muted hover:text-site-gold"
+          className="font-body text-[12px] font-bold uppercase tracking-[0.14em] text-site-text-muted hover:text-site-nude"
         >
           Reset
         </button>
         <button
           type="submit"
-          className="h-9 rounded-full bg-site-gold px-4 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-white hover:bg-site-gold-dim"
+          className="h-9 rounded-full bg-site-nude px-4 font-body text-[12px] font-bold uppercase tracking-[0.14em] text-white hover:bg-site-brown"
         >
           Apply
         </button>

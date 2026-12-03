@@ -25,7 +25,7 @@ export function SpotlightCarousel({ items }: { items: ListingSummary[] }) {
         <button
           type="button"
           onClick={() => go(-1)}
-          className="transition-colors hover:text-site-gold"
+          className="transition-colors hover:text-site-nude"
           aria-label="Previous listing"
         >
           ‹ Previous
@@ -36,7 +36,7 @@ export function SpotlightCarousel({ items }: { items: ListingSummary[] }) {
         <button
           type="button"
           onClick={() => go(1)}
-          className="transition-colors hover:text-site-gold"
+          className="transition-colors hover:text-site-nude"
           aria-label="Next listing"
         >
           Next ›
@@ -49,7 +49,7 @@ export function SpotlightCarousel({ items }: { items: ListingSummary[] }) {
 
       <Link
         href="/properties"
-        className="mt-12 inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+        className="mt-12 inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
       >
         View All
       </Link>

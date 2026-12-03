@@ -165,7 +165,7 @@ export default function AboutPage() {
                 <dd className="mt-2 font-body text-[14px]">
                   <a
                     href={`tel:${AGENT.phone.replace(/[^\d+]/g, '')}`}
-                    className="hover:text-site-gold"
+                    className="hover:text-site-nude"
                   >
                     {AGENT.phone}
                   </a>
@@ -178,7 +178,7 @@ export default function AboutPage() {
                 <dd className="mt-2 font-body text-[14px] break-all">
                   <a
                     href={`mailto:${AGENT.email}`}
-                    className="hover:text-site-gold"
+                    className="hover:text-site-nude"
                   >
                     {AGENT.email}
                   </a>

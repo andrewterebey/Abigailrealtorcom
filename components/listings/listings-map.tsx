@@ -229,7 +229,7 @@ export function ListingsMap({
     const pinHtml = `
       <svg viewBox="0 0 32 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M16 1c8.3 0 15 6.7 15 15 0 11-15 27-15 27S1 27 1 16C1 7.7 7.7 1 16 1Z"
-              fill="#DEAB33" stroke="#7A5912" stroke-width="1.25"/>
+              fill="#C4A99A" stroke="#3D2B23" stroke-width="1.25"/>
         <circle cx="16" cy="16" r="5.5" fill="#fff"/>
       </svg>`
 
@@ -289,7 +289,7 @@ export function ListingsMap({
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-site-gold"
+          className="hover:text-site-nude"
         >
           OpenStreetMap
         </a>{' '}
@@ -302,7 +302,7 @@ export function ListingsMap({
               href="https://carto.com/attributions"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-site-gold"
+              className="hover:text-site-nude"
             >
               CARTO
             </a>

@@ -24,7 +24,7 @@ export function Eyebrow({ className, children, ...rest }: React.HTMLAttributes<H
   return (
     <p
       className={cn(
-        'font-body text-[14px] font-bold uppercase tracking-[0.1em] text-site-gold',
+        'font-body text-[14px] font-bold uppercase tracking-[0.1em] text-site-nude',
         className,
       )}
       {...rest}

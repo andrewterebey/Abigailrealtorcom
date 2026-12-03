@@ -8,6 +8,25 @@ unless they change behavior on the site.
 
 ## Unreleased
 
+### Changed
+- **Search and spotlight lead with homes around $1M (2026-12-03)** — the home
+  search (`/home-search/listings`) and the homepage Spotlight Listings used to
+  open on the most expensive listings ($14.95M first). They now start at
+  $900,000 and go up from there, so the first pages sit around the $1M mark;
+  the pricier homes follow, then the homes under $900k. No listing is hidden —
+  only the order changed, and every search filter works as before. The
+  spotlight is still John L. Scott listings only.
+- **Warmer color palette across the public site (2026-12-03)** — a deliberate
+  departure from the current Luxury Presence site's colors. The page background
+  stays white; the gold accent on buttons, eyebrow
+  labels, badges and progress bars is now Warm Nude `#C4A99A` (button hover:
+  Deep Brown `#3D2B23`); black bands, overlays and text are Warm Black
+  `#1E1A18`; secondary text is Warm Gray `#7A6F68`; Cream `#F5EFE6` is used only for the tinted form band on the
+  home-valuation page. Map markers follow the
+  palette: active listings white, non-active Warm Black. No copy, layout or
+  legal text changed. For the handoff review: small Warm Nude labels on white
+  are low-contrast — confirm with Abigail or switch them to Deep Brown.
+
 ### Added
 - **Privacy Policy updates for SMS registration (2026-11-17)** — Follow Up
   Boss rejected Abigail's business registration because the footer's

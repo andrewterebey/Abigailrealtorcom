@@ -36,7 +36,7 @@ export function StatBar({ label, percent, valueLabel, className }: StatBarProps)
         aria-label={label}
       >
         <div
-          className="h-full bg-site-gold"
+          className="h-full bg-site-nude"
           style={{ width: `${pct}%` }}
         />
       </div>

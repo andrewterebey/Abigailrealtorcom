@@ -72,7 +72,7 @@ function renderInline(md: string): string {
   s = s.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,
     (_m, text: string, url: string) =>
-      `<a href="${url}" class="text-site-gold underline underline-offset-2 hover:text-site-gold-dim" rel="noopener noreferrer">${text}</a>`,
+      `<a href="${url}" class="text-site-nude underline underline-offset-2 hover:text-site-brown" rel="noopener noreferrer">${text}</a>`,
   )
   // Bold/italic combos. Order matters: triple first.
   s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>')

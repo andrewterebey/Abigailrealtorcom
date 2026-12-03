@@ -130,7 +130,7 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
         className="pt-16 pb-16 md:pt-20 md:pb-20 lg:pt-24 lg:pb-24"
       >
         <Container>
-          <p className="text-center font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+          <p className="text-center font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
             {n.name}, WA
           </p>
           <h1 className="mt-3 text-center text-[28px] uppercase leading-[1.2] tracking-[0.1em] md:text-[36px] lg:text-[40px]">
@@ -176,7 +176,7 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
           <div className="mt-10 flex justify-center">
             <Link
               href={`/home-search/listings?city=${encodeURIComponent(n.name)}`}
-              className="inline-flex items-center justify-center bg-site-gold px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-gold-dim"
+              className="inline-flex items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
             >
               View More {n.name} Homes
             </Link>
@@ -224,7 +224,7 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
       {around ? (
         <section
           aria-label={around.title}
-          className="bg-[#1f1f1f] py-16 text-white md:py-20 lg:py-24"
+          className="bg-black py-16 text-white md:py-20 lg:py-24"
         >
           <Container>
             <h2 className="text-[28px] uppercase leading-[1.2] tracking-[0.04em] text-white md:text-[34px] lg:text-[40px]">
@@ -269,7 +269,7 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center border border-white/50 px-4 py-2 font-body text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:border-site-gold hover:bg-site-gold hover:text-black"
+                          className="inline-flex items-center border border-white/50 px-4 py-2 font-body text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:border-site-nude hover:bg-site-nude hover:text-black"
                         >
                           {chip}
                         </a>
@@ -302,7 +302,7 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
               <div className="mt-10 grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-2">
                 {ageRows.length > 0 ? (
                   <div>
-                    <h3 className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+                    <h3 className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
                       Population by Age Group
                     </h3>
                     <div className="mt-6 space-y-5">
@@ -319,7 +319,7 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
                 ) : null}
                 {educationRows.length > 0 ? (
                   <div>
-                    <h3 className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-gold">
+                    <h3 className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-nude">
                       Education Level
                     </h3>
                     <div className="mt-6 space-y-5">
@@ -394,7 +394,7 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
             </div>
             <Link
               href="/neighborhoods"
-              className="hidden font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-gold lg:inline-flex"
+              className="hidden font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-nude lg:inline-flex"
             >
               View All
             </Link>
@@ -417,8 +417,8 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
                       <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
                     </div>
                     <div className="mt-4 flex items-center gap-3">
-                      <span aria-hidden className="h-4 w-px bg-site-gold" />
-                      <span className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors group-hover:text-site-gold">
+                      <span aria-hidden className="h-4 w-px bg-site-nude" />
+                      <span className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors group-hover:text-site-nude">
                         {other.name} &mdash; Learn More
                       </span>
                     </div>
