@@ -80,16 +80,25 @@ export interface ListingFilter {
 
 /** Result ordering. Omitted = the provider's default (photo first, price high
  *  to low, id).
- *  'mid-first' leads with attainable homes instead of the most expensive ones
- *  (Andrew, 2026-12-03): listings WITH a photo priced at or above
- *  MID_FIRST_FLOOR come first, cheapest first — so page one sits around the
- *  $1M mark — followed by everything else (photo first, price high to low).
+ *  'mid-first' (Andrew, 2026-12-03) groups results by status — Active
+ *  (for-sale + contingent) first, then Pending, then Sold: MID_FIRST_GROUPS —
+ *  and inside each group leads with attainable homes instead of the most
+ *  expensive ones: listings WITH a photo priced at or above MID_FIRST_FLOOR
+ *  come first, cheapest first — so page one sits around the $1M mark —
+ *  followed by the group's other listings (photo first, price high to low).
  *  Nothing is excluded; it is an ordering only. Used by the IDX search and the
  *  homepage spotlight. */
 export type ListingSort = 'price-asc' | 'price-desc' | 'mid-first'
 
 /** Price at which a 'mid-first' listing order starts. */
 export const MID_FIRST_FLOOR = 900_000
+
+/** Status groups of the 'mid-first' order, in display order. */
+export const MID_FIRST_GROUPS: readonly (readonly ListingStatus[])[] = [
+  ACTIVE_STATUSES,
+  ['pending'],
+  ['sold'],
+]
 
 /** Marker in `primaryImage` for a listing with no photo (set by the sync;
  *  mirrored by the `has_photo` generated column in scripts/sql/listings.sql). */

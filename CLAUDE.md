@@ -386,7 +386,8 @@ export interface ListingFilter {
 export interface Pagination {
   limit: number    // 1–75
   sort?: 'price-asc' | 'price-desc' | 'mid-first'  // omitted = photo first, price high→low;
-                   // 'mid-first' = photo listings ≥ $900k cheapest first, then the rest (search + spotlight)
+                   // 'mid-first' = Active, then Pending, then Sold; inside each, photo listings ≥ $900k
+                   // cheapest first, then the rest (search + spotlight)
   offset: number   // >= 0
 }
 
@@ -430,7 +431,7 @@ export interface IDXProvider {
 
 **`GET /api/listings`**
 
-Query params (all optional): `city`, `zip`, `min_price`, `max_price`, `min_beds`, `min_baths`, `property_type`, `status`, `brokerage`, `limit` (default 20, max 75), `offset` (default 0), `sort` (`price-asc` | `price-desc` | `mid-first`; omitted = photo first, price high→low). `mid-first` (the IDX search and homepage spotlight, since 2026-12-03) leads with photo listings at or above `MID_FIRST_FLOOR` ($900k) cheapest first, then everything else — an ordering only, nothing is excluded; `SupabaseProvider.listMidFirst` stitches it from two range queries and `sortListings` in `lib/idx/filter.ts` must match it.
+Query params (all optional): `city`, `zip`, `min_price`, `max_price`, `min_beds`, `min_baths`, `property_type`, `status`, `brokerage`, `limit` (default 20, max 75), `offset` (default 0), `sort` (`price-asc` | `price-desc` | `mid-first`; omitted = photo first, price high→low). `mid-first` (the IDX search and homepage spotlight, since 2026-12-03) groups results Active (for-sale + contingent) → Pending → Sold (`MID_FIRST_GROUPS`) and, inside each group, leads with photo listings at or above `MID_FIRST_FLOOR` ($900k) cheapest first, then the group's other listings — an ordering only, nothing is excluded; `SupabaseProvider.listMidFirst` counts each segment and stitches the page from range queries, and `sortListings` in `lib/idx/filter.ts` must match it.
 
 `status=for-sale` is the "Active" search and also returns `contingent` listings
 (NWMLS requires it — contingent listings are still for sale). Both providers

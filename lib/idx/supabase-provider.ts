@@ -1,6 +1,7 @@
 import {
   ACTIVE_STATUSES,
   MID_FIRST_FLOOR,
+  MID_FIRST_GROUPS,
   normalizeBrokerageName,
 } from '@/types/listing'
 import type {
@@ -53,31 +54,38 @@ async function rest(
     },
     next: { revalidate: REVALIDATE_SECONDS },
   })
-  // 416 = the requested offset is past the last row. PostgREST still reports
-  // the total in Content-Range, which listMidFirst needs; callers that pass
-  // `allowPastEnd` treat it as an empty page.
+  // 416 = the requested offset is past the last row (possible in listMidFirst
+  // if the table changes between its count and row queries); callers that
+  // pass `allowPastEnd` treat it as an empty page.
   if (!res.ok && !(allowPastEnd && res.status === 416)) {
     throw new Error(`listings query failed ${res.status}: ${await res.text()}`)
   }
   return res
 }
 
-/** One page of one segment plus that segment's total row count. */
-async function segment(
-  p: URLSearchParams,
+/** Row count of one 'mid-first' segment (no rows fetched). */
+async function segmentCount(q: URLSearchParams): Promise<number> {
+  const p = new URLSearchParams(q)
+  p.set('select', 'id')
+  p.set('limit', '0')
+  const res = await rest(p.toString(), 'count=exact', true)
+  return totalFromContentRange(res.headers.get('content-range')) ?? 0
+}
+
+/** A slice of one 'mid-first' segment. */
+async function segmentRows(
+  q: URLSearchParams,
   limit: number,
   offset: number,
-): Promise<{ rows: { record: ListingDetail }[]; total: number }> {
+): Promise<{ record: ListingDetail }[]> {
+  const p = new URLSearchParams(q)
   p.set('select', 'record')
   p.set('limit', String(limit))
   p.set('offset', String(offset))
-  const res = await rest(p.toString(), 'count=exact', true)
-  const rows =
-    res.status === 416 ? [] : ((await res.json()) as { record: ListingDetail }[])
-  const total =
-    totalFromContentRange(res.headers.get('content-range')) ??
-    offset + rows.length
-  return { rows, total }
+  const res = await rest(p.toString(), undefined, true)
+  return res.status === 416
+    ? []
+    : ((await res.json()) as { record: ListingDetail }[])
 }
 
 /** Translate the shared ListingFilter onto the table's generated columns.
@@ -149,32 +157,50 @@ export class SupabaseProvider implements IDXProvider {
   }
 
   /**
-   * 'mid-first' order (see ListingSort): two segments read back to back —
-   * photo listings at or above MID_FIRST_FLOOR, cheapest first, then every
-   * other match (photo first, price high→low). PostgREST cannot order by an
-   * expression, so the page is stitched from two range queries; the second
-   * always runs (with limit 0 when the page is already full) because its
-   * count is half of the total. Keep in step with sortListings in filter.ts.
+   * 'mid-first' order (see ListingSort): for each status group in
+   * MID_FIRST_GROUPS (Active, Pending, Sold) two segments read back to back —
+   * photo listings at or above MID_FIRST_FLOOR, cheapest first, then the
+   * group's other matches (photo first, price high→low). PostgREST cannot
+   * order by an expression, so the page is stitched from range queries: every
+   * segment is counted (in parallel), then only the segments the requested
+   * page overlaps are fetched. A `status` filter narrows it to that one group.
+   * Keep in step with sortListings in filter.ts.
    */
   private async listMidFirst(filter: ListingFilter, page: Pagination) {
-    const headQ = filterParams(filter)
-    headQ.append('price', `gte.${MID_FIRST_FLOOR}`)
-    headQ.append('has_photo', 'is.true')
-    headQ.set('order', 'price.asc,id.asc')
-    const head = await segment(headQ, page.limit, page.offset)
+    const groups = filter.status
+      ? [filter.status === 'for-sale' ? ACTIVE_STATUSES : [filter.status]]
+      : MID_FIRST_GROUPS
+    const anyStatus: ListingFilter = { ...filter, status: undefined }
+    const segments = groups.flatMap((statuses) => {
+      const base = () => {
+        const q = filterParams(anyStatus)
+        q.append('status', `in.(${statuses.join(',')})`)
+        return q
+      }
+      const head = base()
+      head.append('price', `gte.${MID_FIRST_FLOOR}`)
+      head.append('has_photo', 'is.true')
+      head.set('order', 'price.asc,id.asc')
+      const tail = base()
+      tail.set('or', `(price.lt.${MID_FIRST_FLOOR},has_photo.is.false)`)
+      tail.set('order', 'has_photo.desc,price.desc,id.asc')
+      return [head, tail]
+    })
 
-    const tailQ = filterParams(filter)
-    tailQ.set('or', `(price.lt.${MID_FIRST_FLOOR},has_photo.is.false)`)
-    tailQ.set('order', 'has_photo.desc,price.desc,id.asc')
-    const tail = await segment(
-      tailQ,
-      page.limit - head.rows.length,
-      Math.max(0, page.offset - head.total),
-    )
-
+    const counts = await Promise.all(segments.map(segmentCount))
+    const end = page.offset + page.limit
+    let start = 0
+    const slices = segments.map((q, i) => {
+      const from = Math.max(page.offset, start)
+      const to = Math.min(end, start + counts[i])
+      const offset = from - start
+      start += counts[i]
+      return to > from ? segmentRows(q, to - from, offset) : []
+    })
+    const rows = (await Promise.all(slices)).flat()
     return {
-      items: [...head.rows, ...tail.rows].map((r) => toSummary(r.record)),
-      total: head.total + tail.total,
+      items: rows.map((r) => toSummary(r.record)),
+      total: counts.reduce((a, b) => a + b, 0),
     }
   }
 

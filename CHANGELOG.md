@@ -9,6 +9,12 @@ unless they change behavior on the site.
 ## Unreleased
 
 ### Changed
+- **Search lists active homes before sold ones (2026-12-03)** — with no
+  status chosen, the home search used to mix active, pending and sold
+  listings by price. It now shows every Active listing first (including
+  Contingent), then Pending, then Sold. Inside each group the order is the
+  same as before: homes from $900,000 up first, then the rest. Choosing a
+  status in the toolbar still shows just that status.
 - **Search and spotlight lead with homes around $1M (2026-12-03)** — the home
   search (`/home-search/listings`) and the homepage Spotlight Listings used to
   open on the most expensive listings ($14.95M first). They now start at

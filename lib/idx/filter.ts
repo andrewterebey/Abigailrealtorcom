@@ -1,10 +1,16 @@
 import {
   ACTIVE_STATUSES,
   MID_FIRST_FLOOR,
+  MID_FIRST_GROUPS,
   NO_PHOTO_MARKER,
   normalizeBrokerageName,
 } from '@/types/listing'
-import type { ListingDetail, ListingFilter, ListingSort } from '@/types/listing'
+import type {
+  ListingDetail,
+  ListingFilter,
+  ListingSort,
+  ListingStatus,
+} from '@/types/listing'
 
 /**
  * Shared filter predicate for the snapshot-backed providers. Kept in ONE place
@@ -63,25 +69,33 @@ export function matchesFilter(listing: ListingDetail, f: ListingFilter): boolean
  * written in. Ties break on id so pages are stable.
  */
 export function sortListings<
-  T extends { price: number; id: string; primaryImage: string },
+  T extends {
+    price: number
+    id: string
+    primaryImage: string
+    status: ListingStatus
+  },
 >(items: T[], sort: ListingSort | undefined): T[] {
   if (!sort) return items
   if (sort === 'mid-first') {
-    // Same two segments SupabaseProvider.listMidFirst pages through.
+    // Same segments, in the same order, as SupabaseProvider.listMidFirst.
     const hasPhoto = (l: T) => !l.primaryImage.includes(NO_PHOTO_MARKER)
     const lead = (l: T) => l.price >= MID_FIRST_FLOOR && hasPhoto(l)
-    const head = items
-      .filter(lead)
-      .sort((a, b) => a.price - b.price || a.id.localeCompare(b.id))
-    const tail = items
-      .filter((l) => !lead(l))
-      .sort(
-        (a, b) =>
-          Number(hasPhoto(b)) - Number(hasPhoto(a)) ||
-          b.price - a.price ||
-          a.id.localeCompare(b.id),
-      )
-    return [...head, ...tail]
+    return MID_FIRST_GROUPS.flatMap((statuses) => {
+      const group = items.filter((l) => statuses.includes(l.status))
+      const head = group
+        .filter(lead)
+        .sort((a, b) => a.price - b.price || a.id.localeCompare(b.id))
+      const tail = group
+        .filter((l) => !lead(l))
+        .sort(
+          (a, b) =>
+            Number(hasPhoto(b)) - Number(hasPhoto(a)) ||
+            b.price - a.price ||
+            a.id.localeCompare(b.id),
+        )
+      return [...head, ...tail]
+    })
   }
   const dir = sort === 'price-asc' ? 1 : -1
   return [...items].sort(
