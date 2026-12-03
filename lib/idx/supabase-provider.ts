@@ -1,4 +1,8 @@
-import { ACTIVE_STATUSES, normalizeBrokerageName } from '@/types/listing'
+import {
+  ACTIVE_STATUSES,
+  MID_FIRST_FLOOR,
+  normalizeBrokerageName,
+} from '@/types/listing'
 import type {
   IDXProvider,
   ListingDetail,
@@ -34,7 +38,11 @@ export function supabaseProviderConfigured(): boolean {
   return env() !== null
 }
 
-async function rest(query: string, prefer?: string): Promise<Response> {
+async function rest(
+  query: string,
+  prefer?: string,
+  allowPastEnd = false,
+): Promise<Response> {
   const e = env()
   if (!e) throw new Error('SUPABASE_URL / SUPABASE_ANON_KEY not set')
   const res = await fetch(`${e.rest}/${TABLE}?${query}`, {
@@ -45,10 +53,31 @@ async function rest(query: string, prefer?: string): Promise<Response> {
     },
     next: { revalidate: REVALIDATE_SECONDS },
   })
-  if (!res.ok) {
+  // 416 = the requested offset is past the last row. PostgREST still reports
+  // the total in Content-Range, which listMidFirst needs; callers that pass
+  // `allowPastEnd` treat it as an empty page.
+  if (!res.ok && !(allowPastEnd && res.status === 416)) {
     throw new Error(`listings query failed ${res.status}: ${await res.text()}`)
   }
   return res
+}
+
+/** One page of one segment plus that segment's total row count. */
+async function segment(
+  p: URLSearchParams,
+  limit: number,
+  offset: number,
+): Promise<{ rows: { record: ListingDetail }[]; total: number }> {
+  p.set('select', 'record')
+  p.set('limit', String(limit))
+  p.set('offset', String(offset))
+  const res = await rest(p.toString(), 'count=exact', true)
+  const rows =
+    res.status === 416 ? [] : ((await res.json()) as { record: ListingDetail }[])
+  const total =
+    totalFromContentRange(res.headers.get('content-range')) ??
+    offset + rows.length
+  return { rows, total }
 }
 
 /** Translate the shared ListingFilter onto the table's generated columns.
@@ -95,6 +124,7 @@ const SAFE_KEY = /^[a-z0-9-]+$/i
 
 export class SupabaseProvider implements IDXProvider {
   async list(filter: ListingFilter, page: Pagination) {
+    if (page.sort === 'mid-first') return this.listMidFirst(filter, page)
     const p = filterParams(filter)
     p.set('select', 'record')
     // Default order = photo first, price high→low (what the search has always
@@ -116,6 +146,36 @@ export class SupabaseProvider implements IDXProvider {
       totalFromContentRange(res.headers.get('content-range')) ??
       page.offset + rows.length
     return { items: rows.map((r) => toSummary(r.record)), total }
+  }
+
+  /**
+   * 'mid-first' order (see ListingSort): two segments read back to back —
+   * photo listings at or above MID_FIRST_FLOOR, cheapest first, then every
+   * other match (photo first, price high→low). PostgREST cannot order by an
+   * expression, so the page is stitched from two range queries; the second
+   * always runs (with limit 0 when the page is already full) because its
+   * count is half of the total. Keep in step with sortListings in filter.ts.
+   */
+  private async listMidFirst(filter: ListingFilter, page: Pagination) {
+    const headQ = filterParams(filter)
+    headQ.append('price', `gte.${MID_FIRST_FLOOR}`)
+    headQ.append('has_photo', 'is.true')
+    headQ.set('order', 'price.asc,id.asc')
+    const head = await segment(headQ, page.limit, page.offset)
+
+    const tailQ = filterParams(filter)
+    tailQ.set('or', `(price.lt.${MID_FIRST_FLOOR},has_photo.is.false)`)
+    tailQ.set('order', 'has_photo.desc,price.desc,id.asc')
+    const tail = await segment(
+      tailQ,
+      page.limit - head.rows.length,
+      Math.max(0, page.offset - head.total),
+    )
+
+    return {
+      items: [...head.rows, ...tail.rows].map((r) => toSummary(r.record)),
+      total: head.total + tail.total,
+    }
   }
 
   async get(id: string): Promise<ListingDetail | null> {
