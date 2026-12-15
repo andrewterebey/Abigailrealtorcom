@@ -11,21 +11,24 @@ import { Container } from './container'
 // solid-white treatment from y=0 instead of transparent-over-image.
 const ALWAYS_SOLID_ROUTES: ReadonlyArray<string | RegExp> = [
   '/home-search/listings',
+  '/guides',
+  '/areas',
 ]
 
 const INLINE_LINKS = [
   { label: 'About Abigail', href: '/about' },
   { label: 'Home Search', href: '/home-search/listings' },
   { label: 'Home Valuation', href: '/home-valuation' },
+  { label: 'Guides', href: '/guides' },
 ] as const
 
 // Popout-only links — items already in INLINE_LINKS (About Abigail,
-// Home Search, Home Valuation) are intentionally omitted to avoid duplicating
+// Home Search, Home Valuation, Guides) are intentionally omitted to avoid duplicating
 // the always-visible top nav inside the slide-out panel.
 const MENU_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Properties', href: '/properties' },
-  { label: 'Neighborhoods', href: '/neighborhoods' },
+  { label: 'Areas', href: '/areas' },
   { label: 'Testimonials', href: '/testimonials' },
   { label: 'Blog', href: '/blog' },
 ] as const
@@ -129,13 +132,13 @@ export function SiteHeader() {
             hamburger so it sits visually centered in the bar like live. */}
         <nav
           aria-label="Primary quick links"
-          className="hidden flex-1 items-center justify-center gap-10 lg:flex"
+          className="hidden flex-1 items-center justify-center gap-5 lg:flex xl:gap-10"
         >
           {INLINE_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`font-body text-[14px] font-bold uppercase tracking-[0.14em] transition-opacity hover:opacity-80 ${
+              className={`whitespace-nowrap font-body text-[13px] font-bold uppercase tracking-[0.1em] transition-opacity hover:opacity-80 xl:text-[14px] xl:tracking-[0.14em] ${
                 isSolid ? 'text-site-text' : 'text-white'
               }`}
             >
@@ -144,7 +147,7 @@ export function SiteHeader() {
           ))}
           <Link
             href="/contact"
-            className={`font-body text-[14px] font-bold uppercase tracking-[0.14em] transition-opacity hover:opacity-80 ${
+            className={`whitespace-nowrap font-body text-[13px] font-bold uppercase tracking-[0.1em] transition-opacity hover:opacity-80 xl:text-[14px] xl:tracking-[0.14em] ${
               isSolid ? 'text-site-text' : 'text-white'
             }`}
           >
@@ -211,6 +214,18 @@ export function SiteHeader() {
 
         <nav aria-label="Site" className="flex-1 overflow-y-auto py-6">
           <ul className="flex flex-col">
+            {/* Guides sits in the top bar on desktop; below lg that bar is
+                hidden, so it is listed here for phones and tablets. */}
+            <li className="border-b border-black/10 lg:hidden">
+              <Link
+                href="/guides"
+                onClick={close}
+                tabIndex={open ? 0 : -1}
+                className="block px-6 py-5 text-center font-display text-[22px] uppercase tracking-[0.04em] text-site-text transition-colors hover:text-site-nude"
+              >
+                Guides
+              </Link>
+            </li>
             {MENU_LINKS.map((link) => (
               <li key={link.href} className="border-b border-black/10">
                 <Link

@@ -8,6 +8,20 @@ unless they change behavior on the site.
 
 ## Unreleased
 
+### Added
+- **Guides page (2026-12-14)** — new `/guides` page ("Buying & Selling
+  Guides") listing the Buyer's Guide and Seller's Guide as cards that open
+  the existing `/buyers` and `/sellers` pages. "Guides" is a new link in the
+  top bar (and in the menu on phones and tablets). More guides can be added
+  later; the card text is Abigail's own wording from those two pages.
+- **Areas page (2026-12-14)** — new `/areas` page replacing the old
+  Neighborhoods index: a card for each of the six areas with its photo, a
+  one-line description, and — from the live listings feed — how many homes
+  are for sale there and their price range. Each card opens the existing
+  area page. The menu item "Neighborhoods" is now "Areas", and the old
+  `/neighborhoods` address forwards to `/areas`. Both new pages follow a
+  layout Andrew supplied as a reference, not the current live site.
+
 ### Changed
 - **NWMLS listing broker attribution (2026-12-04)** — per the NWMLS
   compliance notice (rule in force since 2026-10-15), every listing now shows

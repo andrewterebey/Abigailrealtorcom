@@ -93,7 +93,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // --- Neighborhoods (index already above; here: 6 detail pages) ----------
   const neighborhoodsIndex: MetadataRoute.Sitemap = [
     {
-      url: url('/neighborhoods'),
+      url: url('/areas'),
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: url('/guides'),
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,

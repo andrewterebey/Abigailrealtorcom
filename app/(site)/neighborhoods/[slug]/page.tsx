@@ -393,7 +393,7 @@ export default async function NeighborhoodDetailPage({ params }: PageProps) {
               </h2>
             </div>
             <Link
-              href="/neighborhoods"
+              href="/areas"
               className="hidden font-body text-[12px] font-bold uppercase tracking-[0.2em] text-site-text transition-colors hover:text-site-nude lg:inline-flex"
             >
               View All

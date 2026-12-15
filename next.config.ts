@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   // lockfile it finds walking UP (a stray ~/package-lock.json on the dev Mac)
   // and then crashes trying to read directories above the project.
   turbopack: { root: __dirname },
+  // /neighborhoods (the old index of area pages) is now /areas. The detail
+  // pages stay at /neighborhoods/<slug>; only the bare index moves.
+  async redirects() {
+    return [
+      { source: '/neighborhoods', destination: '/areas', permanent: true },
+    ]
+  },
   images: {
     // Placeholder listing photos under /public/listings/ ship as SVG so they're
     // obviously fake. next/image refuses SVG by default; this opt-in is safe

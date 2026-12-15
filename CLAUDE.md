@@ -74,7 +74,10 @@ deep relative paths.
 │  │  ├─ page.tsx               ← redirects to /home-search/listings
 │  │  └─ listings/page.tsx      ← IDX search UI, URL-synced filters
 │  ├─ home-valuation/page.tsx
-│  ├─ neighborhoods/{page.tsx, [slug]/page.tsx}
+│  ├─ areas/page.tsx            ← index of the six areas (cards + live for-sale count / price range);
+│  │                              replaced the /neighborhoods index, which now redirects here (next.config.ts)
+│  ├─ guides/page.tsx           ← "Buying & Selling Guides" index; entries in lib/guides.ts
+│  ├─ neighborhoods/[slug]/page.tsx  ← area detail pages (URLs unchanged)
 │  ├─ {testimonials, buyers, sellers, options, contact}/page.tsx
 │  ├─ blog/{page.tsx, [slug]/page.tsx}
 │  ├─ {privacy-policy, terms-and-conditions, dmca-notice}/page.tsx
