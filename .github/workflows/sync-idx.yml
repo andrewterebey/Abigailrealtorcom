@@ -1,7 +1,8 @@
 # Scheduled MLS Grid replication (CLAUDE.md §7.7).
 #
-# Every 12 hours (the NWMLS/MLS Grid minimum refresh), replicate the scoped
-# production feed in remote-media mode: listing rows go to the Supabase
+# Every 3 hours, replicate the scoped production feed in remote-media mode
+# (MLS Grid IDX Rule 11 requires a refresh at least every 12 hours — see the
+# schedule note below for why this runs far more often than that): listing rows go to the Supabase
 # `listings` table (upsert + reconcile), new photos go to Supabase Storage,
 # photos of listings that left the window are pruned, and the gzipped snapshot
 # is published to the bucket. Already-replicated photos are skipped via the
@@ -22,9 +23,15 @@ name: sync-idx
 
 on:
   schedule:
-    # 06:00 and 18:00 Pacific Daylight Time (05:00 / 17:00 PST) — twice daily,
-    # the MLS Grid IDX Rule 11 minimum (refresh at least every 12 hours).
-    - cron: '0 1,13 * * *'
+    # Every 3 hours at :23. MLS Grid IDX Rule 11 requires a refresh at least
+    # every 12 hours, and GitHub's scheduler is best-effort: the old twice-daily
+    # cron ('0 1,13 * * *') started 7-20 hours late and, from 2026-12-01, had
+    # whole slots dropped — gaps between runs reached 28 hours. Eight slots a
+    # day keep the gap under 12 hours even when most are delayed or dropped,
+    # and an off-the-hour minute avoids the top-of-hour queue. Extra runs are
+    # cheap (already-replicated photos are skipped) and the `concurrency`
+    # group below still serializes them. Do not thin this back to twice daily.
+    - cron: '23 */3 * * *'
   workflow_dispatch:
 
 concurrency:
