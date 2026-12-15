@@ -578,6 +578,7 @@ choices. They are required by the NWMLS Data Use Policy and MLS Grid IDX Rules
 recent `fix(legal): …` commits. All of them are gated behind
 `NEXT_PUBLIC_IDX_NWMLS` (off → fabricated placeholder mode, on → licensed feed):
 
+- **Listing broker attribution in NWMLS's prescribed format** (MLS GRID IDX Rule 22; NWMLS compliance notice via MLS Grid, effective 2026-10-15, $250 fines per uncorrected violation) — `Listing Broker: [firm name]; [broker name]; [contact phone]; [contact email]`, phone/email omitted only when the feed lacks them. One component renders it everywhere: `components/listings/listing-broker-attribution.tsx` (fields `brokerageName`, `listingAgent`, `listingContactPhone`, `listingContactEmail`, mapped in `lib/idx/mlsgrid-map.ts`). It must be at least as prominent in font size and color as any call-to-action button, sit adjacent to every contact-broker button (on the listing page: above "Request a Tour" and above "Contact Abigail", plus under the main photo), and be above the fold where there is no such button (listing cards) — on web and mobile. Don't shrink, lighten, move or reword it.
 - **Source attribution** on every listing card/detail (`listing-card.tsx`,
   `listing-detail.tsx`) — the originating brokerage/MLS line per Rule 22 & idx@nwmls.com.
 - **Member contact adjacent to the listing** (Rule 22) — broker/agent contact must sit next to the listing data.

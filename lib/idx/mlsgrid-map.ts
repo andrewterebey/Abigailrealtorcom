@@ -359,7 +359,13 @@ export function mapResoToListing(raw: ResoRecord): ListingDetail | null {
     propertyType: mapPropertyType(raw),
     features: collectFeatures(raw),
     schoolDistrict: str(raw.HighSchoolDistrict) ?? str(raw.ElementarySchoolDistrict),
+    // NWMLS listing broker attribution (Rule 22): "Listing Broker: firm;
+    // broker; phone; email". Contact = the listing agent's own phone/email,
+    // falling back to the listing office's; absent values are omitted on display.
     listingAgent: str(raw.ListAgentFullName),
+    listingContactPhone:
+      str(raw.ListAgentPreferredPhone) ?? str(raw.ListOfficePhone),
+    listingContactEmail: str(raw.ListAgentEmail) ?? str(raw.ListOfficeEmail),
     // dataAsOf is stamped by the sync (this mapper is clock-free).
   }
 }

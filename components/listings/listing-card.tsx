@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Heart } from 'lucide-react'
 import { STATUS_LABELS, type ListingSummary } from '@/types/listing'
 import { displayCdom } from '@/lib/cdom'
+import { ListingBrokerAttribution } from './listing-broker-attribution'
 import { cn } from '@/lib/utils'
 
 type ListingCardProps = {
@@ -94,26 +95,30 @@ export function ListingCard({ listing, priority = false, className }: ListingCar
           MLS# {mlsNumber}
         </p>
 
-        {/* NWMLS-required attribution — listing brokerage (and the buyer/
-            cooperating brokerage on sold listings) adjacent to the property
-            info, plus the NWMLS source. Renders only for genuine feed data
-            (brokerageName present); fabricated placeholder data stays unbranded
+        {/* NWMLS-required attribution, adjacent to the property info. Renders
+            only for genuine feed data (brokerageName present); fabricated
+            placeholder data stays unbranded
             (content/legal/nwmls-idx-vendor-requirements.md §1, §7).
-            Font size: MLS Grid IDX Rule 22 requires the listing- and buyer-firm
-            attribution to be "not smaller than the median used in the display of
-            listing data" — the NWMLS reviewer (idx@nwmls.com, 2026-06-22)
-            restated this as "at least equal to the font size used to describe
-            the property." At 15px this sits at or above every property-detail
-            line on the card (city 13px, beds/baths/sqft 12px, MLS# 11px). */}
+            1. Listing broker, in NWMLS's prescribed format "Listing Broker:
+               firm; broker; phone; email" (Rule 22; compliance notice effective
+               2026-10-15). A card has no contact-broker button, so the line
+               must simply be on the card with the listing — and as prominent
+               as a call-to-action: 15px semibold in the full text color, which
+               is also at or above every property-detail line here (city 13px,
+               beds/baths/sqft 12px, MLS# 11px — the Rule 22 "not smaller than
+               the median" test, restated by idx@nwmls.com 2026-06-22).
+            2. Buyer brokerage on sold listings (Rule 22 NWMLS override).
+            3. The NWMLS source. */}
         {brokerageName && (
-          <p className="mt-3 font-body text-[15px] leading-[1.5] text-site-text">
-            Listing courtesy of {brokerageName}
-            {status === 'sold' && coBrokerageName ? ` · Buyer: ${coBrokerageName}` : ''}
-            <span>
-              {' '}
-              · Northwest Multiple Listing Service, as distributed by MLS GRID
-            </span>
-          </p>
+          <div className="mt-3">
+            <ListingBrokerAttribution listing={listing} />
+            <p className="mt-1 font-body text-[15px] leading-[1.5] text-site-text">
+              {status === 'sold' && coBrokerageName
+                ? `Buyer Brokerage: ${coBrokerageName} · `
+                : ''}
+              Northwest Multiple Listing Service, as distributed by MLS GRID
+            </p>
+          </div>
         )}
       </div>
     </article>

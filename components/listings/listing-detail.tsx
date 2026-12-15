@@ -6,6 +6,7 @@ import {
 } from '@/types/listing'
 import { displayCdom } from '@/lib/cdom'
 import { Container } from '@/components/site/container'
+import { ListingBrokerAttribution } from './listing-broker-attribution'
 
 type ListingDetailProps = {
   listing: ListingDetailType
@@ -101,12 +102,19 @@ export function ListingDetail({ listing }: ListingDetailProps) {
             Gated on dataAsOf so placeholder mode stays unbranded. The NWMLS
             *source* line stays next to the property info below. */}
         {dataAsOf && brokerageName && (
-          <p className="bg-white px-6 py-3 font-body text-[15px] leading-[1.6] text-site-text md:text-[16px]">
-            Listing courtesy of {brokerageName}
-            {status === 'sold' && coBrokerageName
-              ? ` · Buyer brokerage: ${coBrokerageName}`
-              : ''}
-          </p>
+          <div className="bg-white px-6 py-3">
+            {/* "Listing Broker: firm; broker; phone; email" — NWMLS's
+                prescribed format (Rule 22; notice effective 2026-10-15). */}
+            <ListingBrokerAttribution
+              listing={listing}
+              className="md:text-[16px]"
+            />
+            {status === 'sold' && coBrokerageName && (
+              <p className="mt-1 font-body text-[15px] leading-[1.6] text-site-text md:text-[16px]">
+                Buyer Brokerage: {coBrokerageName}
+              </p>
+            )}
+          </div>
         )}
       </section>
 
@@ -245,9 +253,16 @@ export function ListingDetail({ listing }: ListingDetailProps) {
                 </div>
               </dl>
 
+              {/* NWMLS: the listing broker attribution must sit adjacent to any
+                  contact-broker button, at least as prominent as the button
+                  (Rule 22; notice effective 2026-10-15). Keep it directly
+                  above "Request a Tour" at every viewport. */}
+              {dataAsOf && (
+                <ListingBrokerAttribution listing={listing} className="mt-8" />
+              )}
               <Link
                 href="/contact"
-                className="mt-8 inline-flex w-full items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown"
+                className={`${dataAsOf && brokerageName ? 'mt-4' : 'mt-8'} inline-flex w-full items-center justify-center bg-site-nude px-[46px] py-[20px] font-body text-[14px] font-bold uppercase tracking-[0.107em] text-white transition-colors hover:bg-site-brown`}
               >
                 Request a Tour
               </Link>

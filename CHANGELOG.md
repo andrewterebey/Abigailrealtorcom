@@ -9,6 +9,15 @@ unless they change behavior on the site.
 ## Unreleased
 
 ### Changed
+- **NWMLS listing broker attribution (2026-12-04)** — per the NWMLS
+  compliance notice (rule in force since 2026-10-15), every listing now shows
+  "Listing Broker: firm; broker; phone; email" instead of "Listing courtesy
+  of …". It appears on every listing card, and on a listing's page under the
+  main photo, directly above the "Request a Tour" button and directly above
+  the "Contact Abigail" button, in bold text at least as prominent as the
+  buttons, on desktop and mobile. The broker's phone and email appear once the
+  next scheduled data refresh has run (they were not stored before). Sold
+  listings still show the buyer brokerage.
 - **Search lists active homes before sold ones (2026-12-03)** — with no
   status chosen, the home search used to mix active, pending and sold
   listings by price. It now shows every Active listing first (including

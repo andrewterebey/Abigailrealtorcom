@@ -69,6 +69,34 @@ IDX Rules, and NWMLS Rules 27, 196, 190, 189.
 - NWMLS advises **against** copying other member IDX sites as examples — they
   may themselves be out of compliance.
 
+### Listing broker attribution (NWMLS notice via MLS Grid, in force since 2026-10-15)
+
+Pursuant to MLS GRID IDX Rule 22 (and VOW Rule 19), the listing broker
+attribution must be displayed in this format:
+
+`Listing Broker: [firm name]; [broker name]; [contact phone]; [contact email]`
+
+- A contact phone and/or email that the feed does not provide for a listing
+  does not need to be displayed.
+- Font size and color as prominent as any call-to-action or contact-broker
+  button.
+- Placed adjacent to any contact-broker button.
+- Above the fold if no contact-broker button exists.
+- The same across web and mobile displays.
+- NWMLS's examples (2026-12 re-send of the notice) show the line next to or
+  directly below the "Request information" / "Request a tour" / "Contact
+  agent" buttons, with phones written "(000) 000-0000" or "555-555-5555".
+  Vendors need not copy those layouts; the requirements above are what bind.
+- Enforcement: $250 per violation not corrected within 10 days of a formal
+  Non-Compliance Notification, and $250 per uncorrected violation every five
+  business days after. Questions: IDX@nwmls.com.
+
+Implementation: `components/listings/listing-broker-attribution.tsx`; feed
+fields `ListOfficeName`, `ListAgentFullName`, `ListAgentPreferredPhone` (else
+`ListOfficePhone`), `ListAgentEmail` (else `ListOfficeEmail`). The notice does
+not name the feed fields for "contact phone/email" — the agent-then-office
+choice is ours; confirm with IDX@nwmls.com if a reviewer questions it.
+
 ## MLS Grid API v2 — technical rules
 
 ### Auth & transport

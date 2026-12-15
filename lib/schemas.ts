@@ -55,6 +55,9 @@ export const listingSummarySchema = z.object({
   statusLabel: z.string().min(1).optional(),
   brokerageName: z.string().min(1).optional(),
   coBrokerageName: z.string().min(1).optional(),
+  listingAgent: z.string().min(1).optional(),
+  listingContactPhone: z.string().min(1).optional(),
+  listingContactEmail: z.string().min(1).optional(),
   cdom: z.number().int().nonnegative().optional(),
   cdomAsOf: z.string().min(1).optional(),
   showOnMap: z.boolean().optional(),
@@ -70,7 +73,6 @@ export const listingDetailSchema = listingSummarySchema.extend({
   propertyType: propertyTypeSchema,
   features: z.array(z.string().min(1)),
   schoolDistrict: z.string().min(1).optional(),
-  listingAgent: z.string().min(1).optional(),
 })
 
 export const listingListResponseSchema = z.object({

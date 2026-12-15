@@ -138,6 +138,14 @@ export interface ListingSummary {
   statusLabel?: string
   /** Listing brokerage name — must be displayed adjacent to the photo. */
   brokerageName?: string
+  /** Listing broker (agent) full name, and the contact phone / email the feed
+   *  provides for the listing — the agent's own, else the listing office's.
+   *  With brokerageName these make up the NWMLS "Listing Broker: firm; broker;
+   *  phone; email" attribution (components/listings/listing-broker-attribution.tsx).
+   *  Phone and email may be absent; they are then omitted from the display. */
+  listingAgent?: string
+  listingContactPhone?: string
+  listingContactEmail?: string
   /** Cooperating (buyer) brokerage — required adjacent to listing brokerage on
    *  Sold listings. */
   coBrokerageName?: string
@@ -170,5 +178,4 @@ export interface ListingDetail extends ListingSummary {
   propertyType: PropertyType
   features: string[]
   schoolDistrict?: string
-  listingAgent?: string
 }

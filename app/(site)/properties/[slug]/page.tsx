@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { headers } from 'next/headers'
 import { ListingDetail } from '@/components/listings/listing-detail'
 import { ContactCta } from '@/components/home/contact-cta'
+import { ListingBrokerAttribution } from '@/components/listings/listing-broker-attribution'
 import type { ListingDetail as ListingDetailType } from '@/types/listing'
 
 type RouteParams = { slug: string }
@@ -112,7 +113,17 @@ export default async function PropertyDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ListingDetail listing={listing} />
-      <ContactCta />
+      {/* NWMLS: listing broker attribution adjacent to this contact button too. */}
+      <ContactCta
+        beforeButton={
+          listing.dataAsOf && listing.brokerageName ? (
+            <ListingBrokerAttribution
+              listing={listing}
+              className="text-white md:text-[16px]"
+            />
+          ) : undefined
+        }
+      />
     </main>
   )
 }
